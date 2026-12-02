@@ -17,7 +17,7 @@ airport_rates <- bts_holiday |>
     flights_cancelled = sum(CANCELLED ==1), 
     pct_delayed = flights_delayed / flights_departed * 100, 
     pct_cancelled = flights_cancelled / flights_scheduled * 100, 
-    .group = "drop"  #removes the grouping afterward, so later steps don’t get confused
+    .groups = "drop"  #removes the grouping afterward, so later steps don’t get confused
     )
 
 airport_rates
@@ -102,6 +102,35 @@ t100_monthly |>
 
 
 
+# Rates by airport, holiday, and destination state -----------------
+
+# Same math as airport_rates, split by where the flight was going.
+# States with fewer than 30 departed flights get NA in the map
+# column, because a rate from a handful of flights can swing a lot
+# by chance. The real rate is kept in pct_delayed.
+dest_rates <- bts_holiday |>
+  filter(ORIGIN %in% c("EWR", "JFK", "LGA")) |>
+  group_by(ORIGIN, holiday, DEST_STATE_ABR) |>
+  summarize(
+    flights_scheduled = n(),
+    flights_departed  = sum(CANCELLED == 0),
+    flights_delayed   = sum(DEP_DEL15 == 1 & CANCELLED == 0),
+    pct_delayed = flights_delayed / flights_departed * 100,
+    .groups = "drop"
+  ) |>
+  mutate(pct_delayed_map = if_else(flights_departed >= 30, pct_delayed, NA))
+
+# Checks
+dim(dest_rates)
+
+# Key check: airport + holiday + state should be unique (expect 0 rows)
+dest_rates |>
+  count(ORIGIN, holiday, DEST_STATE_ABR) |>
+  filter(n > 1)
+
+# How many states have too few flights to show? (by airport and holiday)
+dest_rates |>
+  count(ORIGIN, holiday, too_few = flights_departed < 30)
 
 
 
@@ -113,3 +142,4 @@ t100_monthly |>
 write_csv(airport_rates, "app/data/airport_rates.csv")
 write_csv(national_rates, "app/data/national_rates.csv")
 write_csv(delays_passengers, "app/data/delays_passengers.csv")
+write_csv(dest_rates, "app/data/dest_rates.csv")

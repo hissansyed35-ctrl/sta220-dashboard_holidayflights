@@ -5,16 +5,16 @@
  #bts is The Breaue of Transportation Statistics
  
  bts_files <- c(
-   "data/bts_ontime_2021-11_downloaded-2026-11-06.zip",
-   "data/bts_ontime_2021-12_downloaded-2026-11-06.zip",
-   "data/bts_ontime_2022-11_downloaded-2026-11-06.zip",
-   "data/bts_ontime_2022-12_downloaded-2026-11-06.zip",
-   "data/bts_ontime_2023-11_downloaded-2026-11-06.zip",
-   "data/bts_ontime_2023-12_downloaded-2026-11-06.zip",
-   "data/bts_ontime_2024-11_downloaded-2026-11-06.zip",
-   "data/bts_ontime_2024-12_downloaded-2026-11-06.zip",
-   "data/bts_ontime_2025-11_downloaded-2026-11-06.zip",
-   "data/bts_ontime_2025-12_downloaded-2026-11-06.zip"
+   "data/bts_ontime_2021-11_downloaded-2026-12-01.zip",
+   "data/bts_ontime_2021-12_downloaded-2026-12-01.zip",
+   "data/bts_ontime_2022-11_downloaded-2026-12-01.zip",
+   "data/bts_ontime_2022-12_downloaded-2026-12-01.zip",
+   "data/bts_ontime_2023-11_downloaded-2026-12-01.zip",
+   "data/bts_ontime_2023-12_downloaded-2026-12-01.zip",
+   "data/bts_ontime_2024-11_downloaded-2026-12-01.zip",
+   "data/bts_ontime_2024-12_downloaded-2026-12-01.zip",
+   "data/bts_ontime_2025-11_downloaded-2026-12-01.zip",
+   "data/bts_ontime_2025-12_downloaded-2026-12-01.zip"
  )
  
  bts_files 
@@ -29,7 +29,8 @@
    col_types = cols(
      OP_UNIQUE_CARRIER = col_character(),
      ORIGIN            = col_character(),
-     DEST              = col_character()
+     DEST              = col_character(),
+     DEST_STATE_ABR    = col_character()
    )
  )
  
