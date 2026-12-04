@@ -29,8 +29,7 @@
    col_types = cols(
      OP_UNIQUE_CARRIER = col_character(),
      ORIGIN            = col_character(),
-     DEST              = col_character(),
-     DEST_STATE_ABR    = col_character()
+     DEST              = col_character()
    )
  )
  
